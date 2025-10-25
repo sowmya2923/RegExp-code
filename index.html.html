@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+    <form onsubmit="return validation()" action="https://www.google.com">
+        <input type="text" placeholder="enter name" id="name"/>
+    </div>
+    <div>
+        <input type="text" placeholder="enter an email" id="email"/>    
+    </div>
+    <div>
+        <input type="radio" id="gmale" name="gender"/>
+        <label for="gmale">male</label>
+        <input type="radio" id="gfmale" name="gender"/>
+        <label for="gfmale">female</label>
+    </div>
+    <div>
+        <input type="password" id="password" placeholder="enter pasword"/>
+        </div>
+    <button>Submit</button>
+    </form>
+    <script>
+        function validation(){
+            let name=document.getElementById("name").value
+            let nameCheck=/^[a-zA-Z]+[a-zA-Z ]$/
+            let male=document.getElementById("gmale")
+            let female=document.getElementById("gfmale")
+            let password=document.getElementById("password").value
+            let passwordCheck=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).{6,8}$/
+            let email=document.getElementById("email").value
+            let emailCheck=/^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-z]{2,3}$/
+            if(!email.match(emailCheck)){
+                alert("invalid email")
+                return false
+            }0.0
+            if(name=="" || name.length<3){
+                alert("name cant be empty")
+                return false
+            }
+            if(!name.match(nameCheck)){
+                alert("name must carry only alphabets")
+                return false
+            }
+            if(!password.match(passwordCheck)){
+                alert("invalid password")
+                return false
+            }
+            return true
+        }
+    </script>
+</body>
+</html>
